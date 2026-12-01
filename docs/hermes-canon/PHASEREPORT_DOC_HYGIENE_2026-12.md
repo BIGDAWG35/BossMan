@@ -267,6 +267,17 @@ re-derived from live state; no INTAKE item was carried on trust.
     *before* this report was registered as a mirror pair. The config now holds 102 pairs
     (101 matching); the +2 are this report's own pairs and must not be read as drift next cycle.
     §3 now reports the post-registration figure (102 / 101 / 1).
+- **Step-5 independent verification: PASS (12 / 12 claims, 0 failures).** A delegated
+  verifier with an independent context and read-only authority re-derived every load-bearing
+  claim in this report from live state — kernel-doc md5 · case-dup · mirror drift ·
+  relative cross-refs · Scope & STOPs coverage · marker counts · stale-path residue ·
+  byte-equal archive recovery SHA · unpaired tree · 3-way mirror sync · repo state · header
+  consistency. It wrote nothing and changed nothing. Verdict file:
+  `~/.hermes/audit_snapshots/t_2407c1f3/step5_t_2407c1f3_verifier_output_20261201.md`.
+  Pre-correction snapshot of the report:
+  `~/.hermes/audit_snapshots/t_2407c1f3/PHASEREPORT_DOC_HYGIENE_2026-12.pre_correction_20261201_102707.md`
+  (SHA-256 `c077a65db154342ea8170165a78da46fc12ee5c2c50440da7e0b6fce9a775e74`, recoverable from
+  BossMan commit `915dc8e`).
 - **Independent re-verification performed this pass** (all confirmed against live state):
   kernel-doc md5 for SOUL / AGENTS / ROUTING-RULES / PHASEREPORT (all match across canon + both
   mirrors) · case-dup detector (0 pairs) · mirror drift (1 mismatch, the `publish_holds` pair) ·
