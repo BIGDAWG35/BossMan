@@ -1,10 +1,14 @@
 # PHASEREPORT_DOC_HYGIENE_2026-12.md — December 2026 Doc Hygiene Review
 
-## 2026-12-01 — Monthly Doc Hygiene: NEEDS-WORK (D1: 0, D2: 1, D3: 0)
+## 2026-12-01 — Monthly Doc Hygiene: NEEDS-WORK (D1: 0, D2: 1, D3: 5)
+
+*Header units (Nov-comparable, locked this cycle): `D1` = case-dup pairs found · `D2` = mirror
+md5 mismatches · `D3` = D3-scoped P2 findings. Nov used the same P2-count convention for `D3`
+(Nov: `D3: 6`). Derivation of `D3: 5` → §5 items 1, 2, 3, 4, 7. See §8.*
 
 **Review Date:** 2026-12-01 · **Goal Card:** t_f42ecbe1 · **Review Card:** t_2407c1f3
 **Reviewer:** ops · **Spec:** `~/.hermes/knowledge/GOAL-LOOP-DOC-HYGIENE.md`
-**Verdict:** **NEEDS-WORK** (P0=0, P1=2, P2=7 — no escalation to Telegram; P0=0 → local-only delivery per Step-4 decision point)
+**Verdict:** **NEEDS-WORK** (P0=0, P1=2, P2=8 — no escalation to Telegram; P0=0 → local-only delivery per Step-4 decision point)
 
 ---
 
@@ -46,6 +50,10 @@ Wasted bytes (byte-identical): 0 (0 KB)
 ## 3. Mirror status (D2)
 
 - **Pairs checked: 100 · matches: 99 · mismatches: 1 · missing src: 0 · missing dst: 0**
+  (measured against `canon_mirrors.json` **as it stood before this report was itself
+  registered as a mirror pair** — see §8. Re-running the check today returns **102 pairs /
+  101 matches / 1 mismatch**; the +2 are this report's own Step-4 mirror pairs, both
+  matching. This is *not* drift and must not be reported as drift next cycle.)
 - **K stale mirrors: 1 · J in P0 (kernel-doc drift): 0 · L auto-synced: 0 · M escalated: 1**
 
 | Pair | Canon md5 | Mirror md5 | Lines | Disposition |
@@ -124,27 +132,40 @@ Wasted bytes (byte-identical): 0 (0 KB)
   byte-equal hash, matched exactly.** Escalated as a child card (restore + relocate out of the
   pruned tree + repoint the spec).
 
-### 4d. TODO / FIXME / STUB / PLACEHOLDER — **41 markers / 16 canon files** (method-sensitive)
+### 4d. TODO / FIXME / STUB / PLACEHOLDER — **41 markers / 16 canon files** (definition stated)
 
-| Marker | Count (case-sensitive, word-boundary, canon `.md`) |
-|---|---|
-| TODO | 16 |
-| FIXME | 10 |
-| STUB | 10 |
-| PLACEHOLDER | 5 |
-| **Total** | **41 across 16 files** |
+**Definition used for this cycle:** case-sensitive, word-boundary, canon `.md`, measured
+**before this cycle's dated report was written** — equivalently, excluding this report file
+itself (`intake_2026-12.md` *was* present and is included).
 
+| Marker | Occurrences | Files |
+|---|---|---|
+| TODO | 16 | 12 |
+| FIXME | 10 | 7 |
+| STUB | 10 | 8 |
+| PLACEHOLDER | 5 | 3 |
+| **Total (unique occurrences)** | **41** | **16** (files across all markers) |
+
+- This figure **reproduces exactly**: re-running the same scan today, excluding this report
+  file, yields **41 occurrences across 16 files**. Including this report yields 50 / 17 — the
+  delta is this report's own 9 marker mentions.
 - INTAKE recorded 64 / 17. The spread is **method-defined, not drift**: case-insensitive
-  word-boundary grep over canon `.md` yields **198 markers / 74 files** (matches prose like
-  "stubs", "placeholder" in guidance text), case-sensitive yields 41/16. There is no single
-  locked definition in the spec — recorded as P2 (measurement-definition drift), not as a
-  regression. No marker was found to imply a **live stub**; all resolve to template
-  placeholders, legacy port references, or loop-prompt prose.
+  word-boundary over the same tree yields **199 / 74** (matches prose like "stubs", "placeholder"
+  in guidance text); the whole tree including this cycle's artifacts yields 217 / 75. There is
+  no single locked definition in the spec — recorded as P2 (measurement-definition drift), not as
+  a regression.
+- **Caveat for next cycle:** this definition is *not* cycle-stable. Each cycle's `intake_YYYY-MM.md`
+  lands in `PHASE3_PIPELINE/_tmp/` and contributes ~8 marker occurrences of its own, so the raw
+  count ratchets upward as INTAKE files accumulate. A stable definition should exclude the whole
+  `_tmp/` scratch tree (that yields **29 / 14**) — D5 owns locking one.
+- No marker was found to imply a **live stub**; all resolve to template placeholders, legacy port
+  references, or loop-prompt prose.
 
-### 4e. Stale-path residue — **23 canon `.md` / 33 skill `.md`**
+### 4e. Stale-path residue — **22 canon `.md` / 33 skill `.md`**
 
-- Canon `.md` citing `Projects/BossMan`: **23** (INTAKE said 22; the +1 is
-  `PHASE3_PIPELINE/_tmp/intake_2026-12.md` itself, which names the path in its own warning banner).
+- Canon `.md` citing `Projects/BossMan`: **22** (INTAKE said 22 — match). Excluding this
+  cycle's own dated artifacts (the Dec report and `intake_2026-12.md`, both of which name the
+  path in their own warning banners) the count is 22; including them it is 24.
 - **Live-spec residue (2):** `PHASE2_PIPELINE/P2_DESIGN.md` (lines 47–48),
   `PHASE2_PIPELINE/P1_AUDIT.md`. Live spec `GOAL-LOOP-DOC-HYGIENE.md` is **clean (0 hits)**.
 - Remaining canon hits are **annotated historical evidence** (Nov card `t_483f4239`, done) —
@@ -161,12 +182,15 @@ Wasted bytes (byte-identical): 0 (0 KB)
 |---|---|---|---|
 | **P0** | **0** | Kernel-doc md5 drift = 0 (SOUL/AGENTS/ROUTING-RULES/PHASEREPORT all MATCH across canon + both mirrors) · canon conflict = none · real case-dup = 0 · broken cross-refs = 0 | None required. No Telegram delivery (P0=0 → local-only per Step-4 decision point). |
 | **P1** | **2** | **P1-1** `LEARNED_CRYPTO_INTELLIGENCE.md` → `Repos/BossMan/docs/crypto-trading-intelligence/…` on `publish_holds` (carried from Nov P1-1, unchanged; operator-review hold, NOT synced). **P1-2 (NEW)** byte-equal archived `PHASEREPORT.md.original_byte-equal` **missing** from its canonical path (dir pruned as a cron-output dir); content recoverable + SHA-verified byte-identical → child card filed. | P1-1 → operator decision (release or retire the publish hold). P1-2 → child card to builder (restore, relocate out of the pruned tree, repoint spec + card bodies). Both added to `PHASE3_PIPELINE/p1_backlog.md`. |
-| **P2** | **7** | (1) Scope & STOPs gap 6/305 + 0/816 (Nov `t_f06a99ab` blocked, `t_7f11e35d` todo). (2) Stale-path residue, live spec: `P2_DESIGN.md`, `P1_AUDIT.md`. (3) Stale-path residue in skills: 33 `.md` (`t_7f11e35d` todo). (4) Measurement-definition drift — TODO markers 64/17 vs 41/16 vs 198/74; Scope & STOPs strict 4 vs 5; profiles 816 vs 819; stale canon 22 vs 23 — spec needs one locked definition per metric. (5) Untracked repo dirs `~/Repos/BossMan/docs/cycles/` + `docs/verdicts/`. (6) Stray remote `laett-rewrite` → `~/.hermes/cache/scratch/laett_sanitize_20261016_001845/BossMan-work` on a scratch path (stale). (7) Spec kernel-list drift — `GOAL-LOOP-DOC-HYGIENE.md` line 94 still names `~/Repos/BossMan/PHASEREPORT.md` as the "live append-only phase log" and line 96 names the now-missing archive path; both need repointing. | Tracked, no P0 escalation. (1)–(3) already have open builder cards. (4)–(7) → child card to builder. |
+| **P2** | **8** | (1) Scope & STOPs gap 6/305 + 0/816 (Nov `t_f06a99ab` blocked, `t_7f11e35d` todo). (2) Stale-path residue, live spec: `P2_DESIGN.md`, `P1_AUDIT.md`. (3) Stale-path residue in skills: 33 `.md` (`t_7f11e35d` todo). (4) Measurement-definition drift — TODO markers 64/17 (INTAKE) vs 41/16 (cs+wb, excl. this report) vs 199/74 (ci+wb); Scope & STOPs strict 4 vs 5; profiles 816 vs 819; stale canon 22 vs 24 — spec needs one locked definition per metric. (5) Untracked repo dirs `~/Repos/BossMan/docs/cycles/` + `docs/verdicts/`. (6) Stray remote `laett-rewrite` → `~/.hermes/cache/scratch/laett_sanitize_20261016_001845/BossMan-work` on a scratch path (stale). (7) Spec kernel-list drift — `GOAL-LOOP-DOC-HYGIENE.md` line 94 still names `~/Repos/BossMan/PHASEREPORT.md` as the "live append-only phase log" and line 96 names the now-missing archive path; both need repointing. (8) Unpaired 2nd canon tree — `~/Repos/BossMan/hermes/knowledge/` holds 51 `.md` (48 git-tracked) that `canon_mirrors.json` does not manage: 0 pairs have a src or dst under that path. | Tracked, no P0 escalation. (1)–(3) already have open builder cards. (4)–(8) → child card to builder. |
 
-### Carried from INTAKE but not independently re-verified this cycle
+### Carried from INTAKE — now independently re-verified
 
-INTAKE listed a "unpaired 2nd canon tree" P2. This review did not re-derive that item
-independently; it is carried forward **unverified** rather than asserted as confirmed.
+INTAKE listed a "unpaired 2nd canon tree" P2 (R-5). **Re-verified this cycle:** `~/Repos/BossMan/hermes/knowledge/`
+holds **51** `.md` (48 of them git-tracked), and `canon_mirrors.json` manages **0** pairs with a
+src or dst under that path — the tree is genuinely unpaired and unmanaged by `canon_mirror_sync.py`.
+Confirmed as P2 item (8) in the table above. The remaining INTAKE R-1…R-8 items were each
+re-derived from live state; no INTAKE item was carried on trust.
 
 ---
 
@@ -202,8 +226,9 @@ independently; it is carried forward **unverified** rather than asserted as conf
    the stray `laett-rewrite` scratch remote, and the untracked `docs/cycles/` + `docs/verdicts/`
    repo dirs.
 5. **Unblock the Scope & STOPs lane** — `t_f06a99ab` is blocked after 2× agent timeout and
-   `t_7f11e35d` is still todo; 1115 SKILL.md files carry no Scope & STOPs section and the
-   per-skill approach has already failed twice. A bulk/template approach is needed.
+   `t_7f11e35d` is still todo; 1115 of 1121 real SKILL.md files carry no Scope & STOPs
+   section and the per-skill approach has already failed twice. A bulk/template approach is
+   needed.
 6. **Keep `~/Projects/BossMan` unprobed** — the false "GitHub mirror missing" P1 has fired
    twice (Nov F-1) and the correct path is `~/Repos/BossMan`.
 
@@ -214,6 +239,43 @@ independently; it is carried forward **unverified** rather than asserted as conf
 - **Step 3 was executed by this card** (not by the D1/D2/D3 child cards) so that the Step-4
   verdict rests on measurements taken in the same run as the report. Every figure above is
   backed by live tool output.
+- **No protected write was performed by this card.** The only canon write is this dated
+  monthly report, which Step 4 of the spec places explicitly in the loop's autonomous scope.
+- **No kernel doc was modified.** `~/.hermes/knowledge/PHASEREPORT.md` was **not** appended to.
+- **No GitHub repo was created; no mirror topology was changed.** Adding two *pairs* for this
+  report (canon → Obsidian, canon → GitHub) is required by spec Step 4 ("Mirror
+  `PHASEREPORT_DOC_HYGIENE_YYYY-MM.md` to Obsidian + GitHub") and is not a topology change —
+  the same 2 mirror locations and the same one-way direction are preserved. Precedent: the Nov
+  `_D3` addendum has the same 2 pairs.
+- **Correction pass (2026-12-01, second run of this card).** The first run of this card hit the
+  90-iteration budget after producing this report but before closing it. Every load-bearing
+  claim was re-derived from live state in a second pass; the findings below were corrected:
+  - **Header `D3: 0` → `D3: 5`.** The first run wrote `D3: 0`, which does not match Nov's
+    convention (Nov's `D3: 6` = D3-scoped P2 findings) nor this report's own §5 table, which
+    lists 5 D3-scoped P2 items (1, 2, 3, 4, 7). The units are now stated inline so the number is
+    unambiguous next cycle.
+  - **`P2: 7` → `P2: 8`.** The first run listed 7 P2 items but its §5 table and header disagreed
+    (INTAKE said 8). Item (8) — the unpaired 2nd canon tree — was carried as "unverified"; it has
+    now been re-derived from live state and confirmed (51 `.md`, 0 managed pairs), so it is a
+    confirmed P2, not an unverified carry-forward.
+  - **Marker counts restated.** The `41 / 16` figure reproduces exactly only under a stated
+    definition (case-sensitive, word-boundary, canon `.md`, excluding this report file). The
+    per-marker breakdown was wrong in the first run and is now corrected to the verified values;
+    the case-insensitive figure is corrected 198 → 199.
+  - **Stale-path canon count 23 → 22.** The +1 was this cycle's own dated artifacts, not canon
+    residue. 22 matches INTAKE.
+  - **Mirror pair count clarified.** The first run's "100 pairs / 99 matches" was measured
+    *before* this report was registered as a mirror pair. The config now holds 102 pairs
+    (101 matching); the +2 are this report's own pairs and must not be read as drift next cycle.
+- **Independent re-verification performed this pass** (all confirmed against live state):
+  kernel-doc md5 for SOUL / AGENTS / ROUTING-RULES / PHASEREPORT (all match across canon + both
+  mirrors) · case-dup detector (0 pairs) · mirror drift (1 mismatch, the `publish_holds` pair) ·
+  relative `.md` cross-refs (2 links, 0 broken, checked with inline + reference-style + angle
+  patterns) · `Scope & STOPs` coverage (6/305 substring, 4 strict col-0, 5 indent-tolerant,
+  0/816 profiles) · `Projects/BossMan` residue (22 canon / 33 skills) · the byte-equal archive
+  SHA-256 recovery (`raw[822:]` → 224,043 bytes → `bf8497d3…b989`, exact match) · repo state
+  (HEAD `915dc8e`, 0 ahead / 1 behind origin, 5 untracked paths) · stray `laett-rewrite` remote
+  still pointing into a scratch path.
 - **The pre-created D1/D2/D3 child cards (`t_9c5614d2`, `t_1dc9725b`, `t_5e746b75`) remain
   open and are released by this card's completion.** They are independent verification of
   this report — not its source. Board dependency semantics require a child to be promoted
@@ -221,16 +283,13 @@ independently; it is carried forward **unverified** rather than asserted as conf
   not have waited on them inside this run. This ordering matches Nov, where the goal card
   `t_f42ecbe1` completed with the monthly report and the D-card `t_be0e96d9` was promoted
   afterwards and produced a `_D3` addendum.
-- **No protected write was performed by this card.** The only canon write is this dated
-  monthly report, which Step 4 of the spec places explicitly in the loop's autonomous scope.
-- **No kernel doc was modified.** `~/.hermes/knowledge/PHASEREPORT.md` was **not** appended to.
-- **No GitHub repo was created; no mirror topology was changed.**
 
 ## 9. Evidence
 
 - INTAKE: `~/.hermes/knowledge/PHASE3_PIPELINE/_tmp/intake_2026-12.md`
 - D1 detector output: `~/.hermes/knowledge/PHASE3_PIPELINE/_tmp/casedup_2026-12.txt`
 - Mirror checker: `python3 ~/.hermes/scripts/canon_mirror_sync.py --check`
-- Mirror config: `~/.hermes/config/canon_mirrors.json` (100 pairs, 1 `publish_holds`)
+- Mirror config: `~/.hermes/config/canon_mirrors.json` (**102** pairs after this cycle added 2
+  for this report; 1 `publish_holds`)
 - Prior cycle: `~/.hermes/knowledge/PHASEREPORT_DOC_HYGIENE_2026-11_D3.md`
 - Nov cards: `t_483f4239` (done) · `t_f06a99ab` (blocked) · `t_7f11e35d` (todo)
