@@ -49,11 +49,10 @@ Wasted bytes (byte-identical): 0 (0 KB)
 
 ## 3. Mirror status (D2)
 
-- **Pairs checked: 100 · matches: 99 · mismatches: 1 · missing src: 0 · missing dst: 0**
-  (measured against `canon_mirrors.json` **as it stood before this report was itself
-  registered as a mirror pair** — see §8. Re-running the check today returns **102 pairs /
-  101 matches / 1 mismatch**; the +2 are this report's own Step-4 mirror pairs, both
-  matching. This is *not* drift and must not be reported as drift next cycle.)
+- **Pairs checked: 102 · matches: 101 · mismatches: 1 · missing src: 0 · missing dst: 0**
+  (101 managed pairs all match; the 1 mismatch is the `publish_holds` pair below, which is
+  skipped by design. **102 = 100 pre-existing pairs + 2 added by this cycle** for this report's
+  own Step-4 mirroring. The +2 are not drift and must not be reported as drift next cycle.)
 - **K stale mirrors: 1 · J in P0 (kernel-doc drift): 0 · L auto-synced: 0 · M escalated: 1**
 
 | Pair | Canon md5 | Mirror md5 | Lines | Disposition |
@@ -267,6 +266,7 @@ re-derived from live state; no INTAKE item was carried on trust.
   - **Mirror pair count clarified.** The first run's "100 pairs / 99 matches" was measured
     *before* this report was registered as a mirror pair. The config now holds 102 pairs
     (101 matching); the +2 are this report's own pairs and must not be read as drift next cycle.
+    §3 now reports the post-registration figure (102 / 101 / 1).
 - **Independent re-verification performed this pass** (all confirmed against live state):
   kernel-doc md5 for SOUL / AGENTS / ROUTING-RULES / PHASEREPORT (all match across canon + both
   mirrors) · case-dup detector (0 pairs) · mirror drift (1 mismatch, the `publish_holds` pair) ·
