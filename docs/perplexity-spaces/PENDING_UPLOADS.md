@@ -91,3 +91,6 @@ From now on, this file lists only the files that changed since the last build.
 
 ## 2026-11-27 06:00 — re-upload these in Perplexity
 - **Knowledge & Learning:** LEARNED Index.md
+
+## 2026-12-02 06:00 — re-upload these in Perplexity
+- **Knowledge & Learning:** LEARNED Index.md
