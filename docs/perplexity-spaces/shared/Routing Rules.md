@@ -1,4 +1,4 @@
-**Version:** v4 · **Date:** 2026-11-24 · **Source:** `~/.hermes/knowledge/ROUTING-RULES.md` · **Status:** Current — auto-built from canon by build_spaces_v4.py; edit the source, not this copy
+**Version:** v4 · **Date:** 2026-12-05 · **Source:** `~/.hermes/knowledge/ROUTING-RULES.md` · **Status:** Current — auto-built from canon by build_spaces_v4.py; edit the source, not this copy
 
 > Note: any LBC35/OpenClaw mention in this file is historical (retired 2026-09-30; BossMan does all delegation via kanban + route-card.sh). Health OS was deleted 2026-09-30. Where this file conflicts with "00 - Current State (2026-10-01).md", the Current State file wins.
 
@@ -58,6 +58,8 @@ Detailed policy lives in `LEARNED_V3_MODEL_STACK.md`. This doc references it.
 | Tier 5 — Perplexity Computer | Computer Use / MCP | Multi-step browser workflows that genuinely justify credits. Requires `escalate_to_computer: yes` flag + 10k credits/mo budget. | Credits — track per use in kanban |
 
 **Perplexity-first rule (permanent 2026-06-26):** "BossMan is stuck" means "BossMan needs Perplexity / search tools" — NOT "BossMan needs Marcelo." Apply to **every** agent in the stack.
+
+**Research-tool routing (active, v1.1 — 2026-12-04):** which external tool produces the evidence, and what may be claimed about its output, is governed by `~/.hermes/knowledge/LEARNED_RESEARCH_TOOL_ROUTING.md`. It does not change the resolution order above.
 
 ### 3.1 Runtime cron/PM2 closure (Permanent 2026-09-15)
 
