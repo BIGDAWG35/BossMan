@@ -55,6 +55,8 @@ Detailed policy lives in `LEARNED_V3_MODEL_STACK.md`. This doc references it.
 
 **Perplexity-first rule (permanent 2026-06-26):** "BossMan is stuck" means "BossMan needs Perplexity / search tools" — NOT "BossMan needs Marcelo." Apply to **every** agent in the stack.
 
+**Research-tool routing (active, v1.1 — 2026-12-04):** which external tool produces the evidence, and what may be claimed about its output, is governed by `~/.hermes/knowledge/LEARNED_RESEARCH_TOOL_ROUTING.md`. It does not change the resolution order above.
+
 ### 3.1 Runtime cron/PM2 closure (Permanent 2026-09-15)
 
 Unattended cron and PM2 jobs route to **M3 or Ollama only**. DeepSeek is helper-only and must NEVER be an automatic primary or fallback provider for cron/PM2. MiniMax must NEVER be an automatic fallback provider for cron/PM2 (M3 may be the explicit primary when chosen by BossMan, but the *fallback* chain for cron/PM2 runtime is Ollama-local only). Claude and OpenAI are interactive planning / architecture / quality / risk-gated review models — they are NOT unattended runtime defaults.

@@ -102,6 +102,7 @@ Every Research-Intel change must have, before being marked done:
 3. If recommendation: explicit pros / cons / risk-rating.
 4. If comparison table: row columns consistent.
 5. Perplexity cost fits the budget.
+6. When a research tool was used, its access mechanism (UI automation vs API) and any retrieval limit are stated alongside the findings — see `~/.hermes/knowledge/LEARNED_RESEARCH_TOOL_ROUTING.md`.
 
 Plus the AGENTS.md universal standard:
 - Build passes.
