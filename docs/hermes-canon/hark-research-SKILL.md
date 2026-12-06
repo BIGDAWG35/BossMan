@@ -1,23 +1,43 @@
 ---
 name: hark-research
-description: "Supplemental social/travel discovery via Hark app."
-tags: [research, hark, social, travel, evaluation-only, gui-automation, bossman]
+description: "Escalation-only travel/social discovery via Hark app (policy v1.2 §19)."
+tags: [research, hark, social, travel, escalation-only, gui-automation, bossman]
 related_skills: [perplexity-search-research, programmatic-search-api, candidate-tool-evaluation]
 metadata:
   hermes:
-    tags: [research, hark, social, travel, evaluation-only, gui-automation, bossman]
+    tags: [research, hark, social, travel, escalation-only, gui-automation, bossman]
     category: research
     related_skills: [perplexity-search-research, programmatic-search-api, candidate-tool-evaluation]
 ---
 
 # Hark — supplemental social/travel discovery route
 
-## Status: EVALUATION-ONLY. Not a primary route. Not production routing.
+## Status: ESCALATION-ONLY (policy v1.2 § 19). Normal web/Search tools first; escalate to Hark only on a logged failure. Owner: root/default BossMan.
 
 Hark is a **supplemental** tool for social / travel / interactive-site research
 where the desired evidence is **first-hand posts and replies** rather than a
 synthesised answer with citations. It does **not** replace Perplexity Search as
 the primary research/advice tool, and it is not part of routine routing.
+
+## Escalation rule (policy v1.2 § 19)
+
+**Hark is an escalation tool, never a first-line route.**
+
+1. **Normal tools first.** Use `web_search` / `web_extract`, the promoted Perplexity Search app
+   lane (`ask-perplexity --lane app`), and the travel/vendor research skills already in the canon.
+   A request that normal tools can answer **must** be answered by normal tools.
+2. **Escalate only on failure.** Escalate to Hark only when normal tools fail to get the needed
+   information — search returns nothing on the topic, the source is login-walled or bot-walled, the
+   content is first-hand social/post material no index exposes, or the question needs a live app
+   only Hark can see.
+3. **Log the reason.** Every escalation records the failure that triggered it in the job note /
+   artifact. An escalation with no recorded reason is a routing defect.
+4. **Escalation is not a shortcut.** Escalating because normal tools are slow, because the request
+   "feels researchy", or because a tool would be more impressive is a drift event.
+
+**Owner: root/default BossMan** (`profile: bossman`) — the only operator. Sub-agents do **not**
+drive Hark. One desktop occupant at a time (§ 19.5): root and a card-dispatched worker must never
+drive the desktop GUI at the same time.
 
 **Automation, not an API.** Hark (`Hark.app`, bundle `com.harklabs.hark.mac`,
 version `0.1.26`, Developer ID `Hark Labs Inc (QRQ2SYQCTN)`) is driven through
@@ -69,13 +89,19 @@ Consequences you must respect:
 - The limit is a **retrieval-completeness defect of the GUI path**, not a submit failure — the
   submit and the answer both succeeded either way.
 
-**Route status:** EVALUATION-ONLY, **NOT PROMOTED**. The matched Lisbon brief **has now been
-submitted end-to-end** through this route (2026-12-05), so the *procedure* is proven; **promotion
-is a separate decision that has not been taken** (`LEARNED_RESEARCH_TOOL_ROUTING.md` § 12).
-**Install state, corrected 2026-12-05:** this runbook **is** installed in the **`bossman` profile
-only** (md5 `47ccab101f3489dc94fd33bad2ef0020`), and is deliberately **not** distributed to the
-other five participating profiles — runbooks are installed only for routes that passed their gate
-(`LEARNED_RESEARCH_TOOL_ROUTING.md` § 13). It is retained in `bossman` as the § 11 / § 13 evidence.
+**Route status:** ESCALATION-ONLY, **NOT PROMOTED** (policy v1.2 § 19). The matched Lisbon brief
+**has now been submitted end-to-end** through this route (2026-12-05), so the *procedure* is
+proven; **promotion is a separate decision that has not been taken**
+(`LEARNED_RESEARCH_TOOL_ROUTING.md` § 12). § 19 is a **use-path decision, NOT a promotion** — the
+promoted route is unchanged (§ 11: Perplexity Search, app lane only).
+**Install state, reconciled 2026-12-06 (job `pc-sv-openitems-20261206-003a`):** this runbook is
+installed in the **`bossman` profile**, in the **root/default registry**
+(`~/.hermes/skills/research/hark-research/SKILL.md` — root/default BossMan is the § 19.2 owner),
+and in the canon mirrors (`~/Repos/BossMan/docs/hermes-canon/hark-research-SKILL.md` and the
+Obsidian `V3 – Hark Research Runbook (evaluation-only).md`). It is deliberately **not** distributed
+to the other five participating profiles — the § 19.2 owner is root/default BossMan and
+sub-agents do not drive Hark. **Its md5 is published in the canon, not inside this file** (a file
+cannot contain its own md5): see `LEARNED_RESEARCH_TOOL_ROUTING.md` § 13 / § 16.3.
 
 ## Input contract
 
@@ -155,5 +181,5 @@ rather than starting a new submission.
 ## Canon
 
 `~/.hermes/knowledge/LEARNED_RESEARCH_TOOL_ROUTING.md` — research-tool routing
-policy (evaluation-only boundary, per-tool limits, failure taxonomy,
-platform-accessibility baseline).
+policy (§ 19 Hark escalation-only lane: escalation boundary, per-tool limits,
+failure taxonomy, platform-accessibility baseline).

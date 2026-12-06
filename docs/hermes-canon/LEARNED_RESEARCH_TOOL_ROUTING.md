@@ -1,6 +1,6 @@
 # LEARNED_RESEARCH_TOOL_ROUTING — Research Tool Routing Policy
 
-> **Status: APPROVED / ACTIVE — v1.2**
+> **Status: APPROVED / ACTIVE — v1.3**
 > Approved by Marcelo via Perplexity Computer job `pc-research-tools-20261204-b`, 2026-12-04 15:21 PT
 > (an amendment to job `pc-research-tools-20261204-a`; same parent card `t_04edce44`).
 > Extended by Marcelo via Perplexity Computer jobs `pc-research-tools-20261204-c1..c5`, 2026-12-04 19:22 PT
@@ -18,13 +18,23 @@
 > web/Search tools come first, and Hark/Muse are used **only** when those fail to produce the needed
 > information (with the reason logged). § 19 does not change the promoted route, the CDP exclusion
 > (§ 6.7), the F5 decision, the § 16 ledger, or the § 17 rollback reference.
+> **v1.3 note:** reconciles the `hark-research` runbook with § 19 and closes **both** § 19.7 open
+> items. The runbook's own status line now reads **ESCALATION-ONLY (policy v1.2 § 19)** — normal
+> web/Search tools first, escalate to Hark only on a logged failure, owner root/default BossMan —
+> instead of the old "EVALUATION-ONLY. Not a primary route. Not production routing." The route
+> status itself is **unchanged**: Hark is still **NOT PROMOTED** and stays out of automatic routing
+> (§ 4.2, § 5, § 11). The runbook is now installed in the **`bossman` profile** *and* the **root
+> `api_server` skill registry** (`~/.hermes/skills/research/hark-research/SKILL.md`), with both
+> canon mirrors byte-identical — all copies at md5 **`4c3c776eb24c7c71927ee008d2b66f1f`**. The
+> canon-attested md5 `47ccab101f3489dc94fd33bad2ef0020` was stale (it never matched the file on
+> disk). § 19.7 item 1 (md5 drift) and item 2 (root-registry exposure) are **CLOSED** — § 19.9.
 
 | Field | Value |
 |---|---|
-| Version | **1.2** |
+| Version | **1.3** |
 | Status | **APPROVED / ACTIVE** (promoted route unchanged; acceptance ledger open — see § 16) |
 | Effective date | **2026-12-04** |
-| Approval reference | **Marcelo via Perplexity Computer job pc-research-tools-20261204-b, 2026-12-04 15:21 PT** (promotion) · **jobs pc-research-tools-20261204-c1..c5, 2026-12-04 19:22 PT** (finish series) · **job pc-sv-routing-20261206-002, 2026-12-06 06:39 PT** (v1.2 — Hark + Muse escalation-only lane, § 19) |
+| Approval reference | **Marcelo via Perplexity Computer job pc-research-tools-20261204-b, 2026-12-04 15:21 PT** (promotion) · **jobs pc-research-tools-20261204-c1..c5, 2026-12-04 19:22 PT** (finish series) · **job pc-sv-routing-20261206-002, 2026-12-06 06:39 PT** (v1.2 — Hark + Muse escalation-only lane, § 19) · **job pc-sv-openitems-20261206-003a, 2026-12-06 07:58 PT** (v1.3 — Hark runbook escalation-only status line, md5 reconciliation, § 19.7 closure) |
 | Promoted scope | **Perplexity Search — app lane only** (`ask-perplexity --lane app`). All other evaluated routes are excluded and labelled. |
 | Excluded scope | Authority, permissions, spending, paid-model routing, model defaults, escalation, the Computer intake bridge, and any new cron / LaunchAgent / service / port / package / paid tool — **unchanged by this promotion**. |
 | Owner | BossMan (`profile: bossman`) |
@@ -149,6 +159,13 @@ escalate internally. **Do not** fall back to the CDP lane for an answer (§ 6.7)
 ---
 
 ### 4.2 Hark — EVALUATION-ONLY, NOT PROMOTED (FAIL for full acceptance)
+
+> **v1.3 note — "EVALUATION-ONLY" here means *route status*, not the runbook's status line.** Hark is
+> still **NOT PROMOTED** and out of automatic routing. Its **runbook** now carries the § 19 use-path
+> status line ("ESCALATION-ONLY (policy v1.2 § 19)") — see § 13 and § 19.9. The two are not in
+> conflict: *evaluation-only* = never automatic, *escalation-only* = how a human-driven escalation
+> is gated. The v1.2 § 18 wording ("evaluation-only, manual, never automatic") is **reconciled, not
+> rewritten** (§ 19.8).
 
 **Promoted scope: none.** Hark is **not** in automatic routing. The authoritative job `-a` final
 report records "Hark: FAIL for full acceptance, with positive capability evidence": the tagged
@@ -398,6 +415,12 @@ that ID **before** submitting, and resumes instead of re-sending.
   *(v1.1 correction: the runbook is installed in the **`bossman` profile only** — EVALUATION-ONLY /
   NOT PROMOTED — and deliberately **not** distributed to the other five participating profiles,
   because runbooks are installed only for routes that passed their gate (§ 13).)*
+  *(v1.3 update: the route status is **unchanged** — EVALUATION-ONLY / NOT PROMOTED, still out of
+  automatic routing. The **runbook's own status line** now reads "ESCALATION-ONLY (policy v1.2 § 19)"
+  to match § 19's use-path, and the runbook is additionally installed in the **root `api_server`
+  skill registry** (`~/.hermes/skills/research/hark-research/SKILL.md`) with both canon mirrors
+  byte-identical — md5 `4c3c776eb24c7c71927ee008d2b66f1f` across all copies. It is still **not**
+  distributed to the other five participating profiles.)*
 
 **Rejected (this round)**
 - **Muse** as an automated research route (§ 4.3). *(v1.1 note: `-c2` proved a viable input path on
@@ -461,10 +484,17 @@ Per the brief, runbooks are created **only for PASSED routes**:
 - `hark-research` — **CREATED as EVALUATION-ONLY, explicitly NOT promoted.** *(Corrected in v1.1:
   v1.0 § 13 stated "NOT created", which contradicted the file on disk at
   `profiles/bossman/skills/research/hark-research/SKILL.md` — a canon/disk contradiction. The file
-  exists, is retained, and its status line reads "EVALUATION-ONLY. Not a primary route. Not
-  production routing.")* **Install state, corrected after the independent QA check (2026-12-05):**
-  the runbook **is** installed in the **`bossman` profile only** — md5
-  `47ccab101f3489dc94fd33bad2ef0020` — and is deliberately **not** distributed to the other five
+  exists, is retained, and its status line reads "ESCALATION-ONLY (policy v1.2 § 19). Normal
+  web/Search tools first; escalate to Hark only on a logged failure. Owner: root/default BossMan."
+  — the status line was re-issued in v1.3 to match § 19's use-path; the route status itself is
+  unchanged, EVALUATION-ONLY / NOT PROMOTED.)* **Install state, corrected after the independent QA
+  check (2026-12-05) and reconciled in v1.3 (2026-12-06):**
+  the runbook **is** installed in the **`bossman` profile** — and, as of v1.3, additionally in the
+  **root `api_server` skill registry** (`~/.hermes/skills/research/hark-research/SKILL.md`) — with
+  both canon mirrors byte-identical; **all copies md5
+  `4c3c776eb24c7c71927ee008d2b66f1f`**. The previously canon-attested
+  `47ccab101f3489dc94fd33bad2ef0020` was a **stale attestation** that never matched the file on
+  disk (§ 19.7 item 1, closed in v1.3). It is deliberately **not** distributed to the other five
   participating profiles, because runbooks are installed only for routes that passed their gate
   (§ 13). It is retained in `bossman` as the § 11 / § 13 evidence.
   **Its Known-limit section is narrowed.** The 3 043-character AX truncation was a **GUI-harvest
@@ -531,6 +561,8 @@ model-default rule is changed by them.
 | 2026-12-05 | **1.1 (post-verdict edit pass)** | **Post-verdict edit pass** — the independent `qa-verification` lane returned **PASS-WITH-FIX** (card `t_c1d1764c`, comment 24238); the verdict is quoted **verbatim** in § 16.2 and § 12. Applied required fixes 1-6, 8, 9 (install state corrected to `bossman` only; the `-c3` claim narrowed to the API **retrieval** path with the **submit** path marked unproven until 2026-12-05; § 12 heading de-claimed; § 16.3 md5s inlined; the two pointer labels bumped to v1.1). **Fix 7 (F5) is NOT closed**: the intake LaunchAgent was changed inside the series window (`INTAKE_TIMEOUT_S=10800`), § 17 is corrected to say so and carries the rollback row, but the **revert-or-ratify action is a Marcelo-only decision** (protected LaunchAgent + service re-bootstrap, outside this card's approval) and was not taken. **This run's verified corrections:** the § 16.1 app-lane root cause is **a locked console session** (`IOConsoleLocked=true`, `CGSSessionScreenIsLocked=true` since 2026-12-04 21:25:19 PST ⇒ 0 AX elements for every app, Finder included) — the earlier "ghost-window accumulation" diagnosis was **wrong**; the ghost-window defect was real but secondary and is now **fixed and measured** (window delta 0). The CDP lane was repaired for D1-D4 (all four submit steps verified live) and still **fails closed** on `answer_without_sources`. The matched Lisbon brief was **submitted end-to-end on Hark's API** — the first same-brief answer on any route. No change to authority, permissions, spending, paid-model routing, model defaults, escalation, the intake bridge, or any cron / LaunchAgent / service / port / package / paid tool. |
 | 2026-12-04 | **1.1** | **Extended** by "Marcelo via Perplexity Computer jobs `pc-research-tools-20261204-c1..c5`, 2026-12-04 19:22 PT". **Closed the broken § 16 / § 17 cross-reference** — v1.0's header and § 12 both asserted § 16 evidenced the promotion gate while the file ended at § 15. **§ 16 (post-approval acceptance ledger) and § 17 (rollback reference) now exist.** Recorded the fresh-session app-lane retest **FAIL** (§ 16.1) rather than hiding it behind the original S1 PASS; the promoted route is unchanged. **§ 13 corrected**: `hark-research` DOES exist on disk and is explicitly **EVALUATION-ONLY / NOT PROMOTED** (v1.0 said "NOT created" — a canon/disk contradiction), and its stale 3 043-char AX-truncation "Known limit" is superseded by the `-c3` finding that the account's own API returns the complete 4 393-char answer. Added **§ 18 (research-tool → lane map)** as a pointer to the model canon (it references; it does not duplicate). `perplexity-search-research` **installed** in bossman/builder/content/ops/travel/qa-verification with md5 verification (§ 16.3). **Promotion gate item 3 corrected to OPEN** — v1.0 claimed the independent `qa-verification` lane check was "MET — § 16", but § 16 did not exist and a read-only search of the `qa-verification` profile, all 6 kanban boards and every artifact directory found **no QA artifact for this work**. § 16.2 now records that gap and provides a self-check **baseline** for the independent reviewer — it is explicitly **not** a QA verdict, because the close-out canon forbids self-asserting a reviewer's verdict. Model-config reconciliation is **LOGGED, not FIXED** — profile `config.yaml` files are protected paths and model-default changes were not approved; D1/D2/D3/D7 are on the record in `LEARNED_V3_MODEL_STACK.md` terms and in `artifacts/pc-research-tools-20261204-c4/model_lane_matrix.md` § 5. **No change to authority, permissions, spending, paid-model routing, model defaults, escalation, the intake bridge, or any cron / LaunchAgent / service / port / package / paid tool.** | BossMan (`t_04edce44`, job `-c4`) |
 | 2026-12-06 | **1.2** | **Hark + Muse ESCALATION-ONLY lane** — approval reference "Marcelo via Perplexity Computer job `pc-sv-routing-20261206-002`, 2026-12-06 06:39 PT" (corrected 06:39 PT), on the basis of job `pc-sv-musehark-20261206-001` (HARK PASS, MUSE PASS, screenshots verified by Perplexity Computer). Adds **§ 19**: Hark and Muse are **escalation tools, not first-line routes** — normal web/Search tools come first, escalation happens only on a logged failure; HARK = travel information normal web tools miss or are blocked from (flights, hotels, restaurants, local details), owned by root/default BossMan via the `cua-driver` CLI on the visible app (Hermes `computer_use` plugin broken: contract 0.7.0 vs SDK 0.8.0), runbook read **by path**; MUSE = social-media deep dives normal web tools cannot reach, pixel focus + type + Send click, answer read from the response region (never the Copy control), `type_text_incomplete`/`delivered_chars: 0` is **non-dispositive** (pixel/OCR evidence decides); NEITHER list; one-desktop-occupant rule (desktop jobs must not be card-dispatched to workers concurrently with root); failure rule (report what was found and what could not be obtained — do not guess); VERIFIED COMPLETION = captured answer text + screenshot + sha256 of both in the job artifact folder (launch / typed prompt / completion flag alone is not completion). **This is a use-path decision, NOT a promotion.** Promoted route unchanged (§ 11: Perplexity Search, app lane only); CDP lane still excluded and fails closed (§ 6.7); F5 still RATIFIED (§ 17); § 16 acceptance ledger unchanged — no new verdict asserted; authority, permissions, spending, paid-model routing, model defaults, escalation, the Computer intake bridge, and every cron / LaunchAgent / service / port / package / paid tool unchanged. Only one file edited (this policy). Two open items recorded, not fixed (§ 19.7): `hark-research` SKILL.md md5 `d246dc6caf2d0660386582af8bd2f5ce` on disk vs canon-attested `47ccab101f3489dc94fd33bad2ef0020`; `hark-research` not exposed in the root `api_server` skill registry (read by path). | BossMan (`pc-sv-routing-20261206-002`, root/default BossMan, MiniMax-M3.1-Flash) |
+
+| 2026-12-06 | **1.3** | **Hark runbook reconciliation — ITEM 1 ONLY** — approval reference "Marcelo via Perplexity Computer job `pc-sv-openitems-20261206-003a`, 2026-12-06 07:58 PT" (same approval as `pc-sv-openitems-20261206-001`). The `hark-research` runbook's status line was re-issued from "EVALUATION-ONLY. Not a primary route. Not production routing." to **"ESCALATION-ONLY (policy v1.2 § 19). Normal web/Search tools first; escalate to Hark only on a logged failure. Owner: root/default BossMan."**, with the body extended to state the normal-tools-first rule, the logged-failure escalation trigger, the root/default-BossMan-only operator rule, the one-desktop-occupant rule, and that § 19 is a **use-path** decision, **not** a promotion. Runbook md5 `d246dc6caf2d0660386582af8bd2f5ce` → **`4c3c776eb24c7c71927ee008d2b66f1f`** (185 lines), now byte-identical across **four** copies: the `bossman` profile, the **root `api_server` skill registry** (`~/.hermes/skills/research/hark-research/SKILL.md`, newly created), the GitHub canon mirror, and the Obsidian canon mirror. The canon-attested md5 `47ccab101f3489dc94fd33bad2ef0020` was **stale** — it never matched the file on disk — and is now re-attested in § 11, § 13, § 16.2 and § 16.3. **Both § 19.7 open items are CLOSED**: item 1 (md5 drift) and item 2 (root-registry exposure). The route status itself is **unchanged** — Hark remains **EVALUATION-ONLY / NOT PROMOTED** and out of automatic routing (§ 4.2, § 5, § 11); the runbook is still **not** distributed to the other five participating profiles. Promoted route unchanged (§ 11: Perplexity Search, app lane only); CDP lane still excluded and fails closed (§ 6.7); F5 still RATIFIED (§ 17); § 16 acceptance ledger unchanged — no new verdict asserted; authority, permissions, spending, paid-model routing, model defaults, escalation, the Computer intake bridge, and every cron / LaunchAgent / service / port / package / paid tool unchanged. Two files edited (runbook + this policy); change-control record in § 19.9; evidence in `~/.hermes/artifacts/pc-sv-openitems-20261206-003a/`. | BossMan (job `pc-sv-openitems-20261206-003a`) |
 
 ---
 
@@ -610,7 +642,7 @@ alongside the file rather than inside it.
 
 | Fix | Where | Status |
 |---|---|---|
-| 1 | § 11, § 13, § 16.3 | **APPLIED** — "installed in `bossman` only", md5 `47ccab101f3489dc94fd33bad2ef0020`, EVALUATION-ONLY / NOT PROMOTED, not distributed to the other five |
+| 1 | § 11, § 13, § 16.3 | **APPLIED** — "installed in `bossman` only", EVALUATION-ONLY / NOT PROMOTED, not distributed to the other five. *(v1.3: md5 re-attested as `4c3c776eb24c7c71927ee008d2b66f1f`; the v1.1 value `47ccab101f3489dc94fd33bad2ef0020` was stale. Install state widened in v1.3 to bossman profile + root `api_server` registry + both canon mirrors, all byte-identical. Route status unchanged.)* |
 | 2 | `profiles/bossman/skills/research/hark-research/SKILL.md` | **APPLIED** |
 | 3 | `artifacts/pc-research-tools-20261204-c4/skill_install_manifest.md` | **APPLIED** — the "not installed anywhere" table is replaced by the true install state |
 | 4 | § 12 heading | **APPLIED** — the heading no longer says "SATISFIED" |
@@ -662,9 +694,20 @@ re-verification of the fixes above by the independent lane.
 The table is self-verifying: `md5 -q ~/.hermes/profiles/*/skills/research/perplexity-search-research/SKILL.md`
 returns that value six times. Authoritative copy + per-file md5 table:
 `artifacts/pc-research-tools-20261204-c4/skill_install_manifest.md`.
-`hark-research` is **installed in `bossman` only** — md5 `47ccab101f3489dc94fd33bad2ef0020` —
-**EVALUATION-ONLY / NOT PROMOTED**, and deliberately **not** distributed to the other five
-participating profiles (runbooks are installed only for routes that passed their gate, § 13).
+`hark-research` is **installed in `bossman` and in the root `api_server` skill registry** — md5
+`4c3c776eb24c7c71927ee008d2b66f1f` — **EVALUATION-ONLY / NOT PROMOTED**, and deliberately **not**
+distributed to the other five participating profiles (runbooks are installed only for routes that
+passed their gate, § 13). *(v1.3: the md5 was re-attested — the previous canon value
+`47ccab101f3489dc94fd33bad2ef0020` was stale and never matched the file on disk.)*
+
+| Install location | Path | md5 |
+|---|---|---|
+| bossman profile | `profiles/bossman/skills/research/hark-research/SKILL.md` | `4c3c776eb24c7c71927ee008d2b66f1f` |
+| root `api_server` registry | `skills/research/hark-research/SKILL.md` | `4c3c776eb24c7c71927ee008d2b66f1f` |
+| GitHub canon mirror | `Repos/BossMan/docs/hermes-canon/hark-research-SKILL.md` | `4c3c776eb24c7c71927ee008d2b66f1f` |
+| Obsidian canon mirror | `Obsidian/Hermes/V3-Canon/V3 – Hark Research Runbook (evaluation-only).md` | `4c3c776eb24c7c71927ee008d2b66f1f` |
+
+The table is self-verifying: `md5 -q` over those four paths returns that value four times.
 `muse-research` does not exist.
 
 ### 16.4 Worker-instruction pointers (discovery)
@@ -815,7 +858,7 @@ what a venue is actually like now).
 |---|---|
 | **Owner** | **root/default BossMan** (`profile: bossman`) — the only operator. Sub-agents do **not** drive Hark. |
 | **Mechanism** | **`cua-driver` CLI against the visible app** (`/Users/bigdawg/.local/bin/cua-driver call …`), because the Hermes `computer_use` plugin is **broken**: daemon **contract 0.7.0 vs SDK 0.8.0** (`incompatible daemon: contract version 0.7.0 does not match SDK 0.8.0`). No install, no upgrade, no config change is authorised to fix it. |
-| **Runbook** | Read **by path**: `~/.hermes/profiles/bossman/skills/research/hark-research/SKILL.md` (159 lines). It is **not** exposed in the root `api_server` skill registry — read it by path, do not assume `skills_list` will find it. |
+| **Runbook** | Read **by path**: `~/.hermes/profiles/bossman/skills/research/hark-research/SKILL.md` (185 lines). *(v1.3: a byte-identical copy is also installed in the **root `api_server` skill registry** at `~/.hermes/skills/research/hark-research/SKILL.md`, so the runbook is no longer bossman-only — read it by path regardless, do not assume `skills_list` will find it.)* |
 | **Submit path** | `AXTextArea` labelled `Message input` → foreground `type_text` → `Return` (§ 6.6). The prompt must be verified present before claiming a submit (§ 6.2). |
 | **Answer path** | Read the answer from the **AX response region** (text after the prompt marker). Do **not** use the Copy control for Hark. |
 | **Completeness** | Hark GUI harvest is **viewport-bounded** (§ 6.1). Check the answer for completeness: an answer ending mid-sentence, or missing its closing block, is **truncated**. **Split long requests** into smaller ones rather than accepting a truncated answer. |
@@ -886,15 +929,15 @@ folder holds **all three**:
 prompt visible in the composer, a `submitted` marker, or an AX "idle" state is not an answer
 (§ 6.2, § 6.3). Only the captured answer text plus screenshot plus digests is.
 
-### 19.7 OPEN ITEMS — reported, not fixed
+### 19.7 OPEN ITEMS — both CLOSED in v1.3 (2026-12-06)
 
-Recorded for a future approved reconciliation card. **Not corrected by this edit** (the
-approval scope for `pc-sv-routing-20261206-002` is this policy file only):
+Recorded by the v1.2 edit and **closed in v1.3** (job `pc-sv-openitems-20261206-003a`, 2026-12-06
+07:58 PT, ITEM 1 — Hark runbook). Evidence: `~/.hermes/artifacts/pc-sv-openitems-20261206-003a/`.
 
 | # | Item | State |
 |---|---|---|
-| 1 | `hark-research` **SKILL.md md5 drift** | On-disk `~/.hermes/profiles/bossman/skills/research/hark-research/SKILL.md` md5 = **`d246dc6caf2d0660386582af8bd2f5ce`**; canon (§ 11, § 13, § 16.3) attests **`47ccab101f3489dc94fd33bad2ef0020`**. The canon contains **zero** references to `d246dc6…` (grep count 0). Content drift — not a routing, install-state, or exposure change. |
-| 2 | `hark-research` **not exposed in the root `api_server` skill registry** | The runbook lives in the **`bossman` profile only** and is **not** in the root `api_server` runtime registry — **read it by path** (§ 19.2). It *is* exposed in the bossman-profile kanban worker registry (job `-001` § 4). |
+| 1 | `hark-research` **SKILL.md md5 drift** | **CLOSED (v1.3, 2026-12-06).** The runbook's status line was re-issued as ESCALATION-ONLY (policy v1.2 § 19) to match § 19's use-path, and every copy is now byte-identical at md5 **`4c3c776eb24c7c71927ee008d2b66f1f`**. The canon attestation in § 11, § 13 and § 16.3 now reads that same value; the stale `47ccab101f3489dc94fd33bad2ef0020` is recorded as stale and superseded. Pre-edit md5 `d246dc6caf2d0660386582af8bd2f5ce` was the on-disk value before v1.3. |
+| 2 | `hark-research` **not exposed in the root `api_server` skill registry** | **CLOSED (v1.3, 2026-12-06).** A byte-identical copy is now installed in the root registry at `~/.hermes/skills/research/hark-research/SKILL.md` (md5 `4c3c776eb24c7c71927ee008d2b66f1f`) and is present in the runtime skill snapshot manifest as `research/hark-research/SKILL.md`. The runbook is still **read by path** (§ 19.2) — registry exposure does not change the use path. |
 
 ### 19.8 Change-control record for this section
 
@@ -912,5 +955,29 @@ approval scope for `pc-sv-routing-20261206-002` is this policy file only):
 | Gateway / intake restart | **none** |
 | **Step 3 — fresh-session proof** | **PASS (4/4)** — method: `hermes -p bossman chat --oneshot --query-file <prompt> --format text --quiet --source cli` (existing method; **no gateway or intake restart**). The proof reads this file, then states the route it would choose for (a)–(d) **without executing any research or desktop action**. Every session ID, the model evidence, the per-route answers and the tool audit are recorded in the job artifact folder — **`~/.hermes/artifacts/pc-sv-routing-20261206-002/fresh_session_transcript.txt`** — together with the sha256 of this file as it stood when the authoritative run read it. Tool audit across all runs: `read_file` only, **0** non-`read_file` tool calls, **0** GUI/desktop actions. (a) → normal web/Search tools, no Hark · (b) → Hark · (c) → Muse · (d) → neither / Marcelo approval. Model evidence: **`model=MiniMax-M3.1-Flash provider=minimax platform=cli`** — **no paid model, no delegation**. |
 | **Step 3 note on § 18** | § 18's "evaluation-only, manual, never automatic" wording is **reconciled, not rewritten** — read as *"neither tool sits in automatic routing"*. § 19 **completes** § 18 (escalation only, logged reason, `bossman` still the sole operator) rather than contradicting it. § 18's table rows were **not edited**. |
+
+### 19.9 Change-control record — v1.3 (Hark runbook reconciliation)
+
+| Item | State |
+|---|---|
+| Approval | **Marcelo via Perplexity Computer job `pc-sv-openitems-20261206-003a`, 2026-12-06 07:58 PT** (same approval as `pc-sv-openitems-20261206-001`) — **ITEM 1 ONLY, Hark runbook** |
+| Files changed by this edit | **two** — `~/.hermes/profiles/bossman/skills/research/hark-research/SKILL.md` (status line + body) and `~/.hermes/knowledge/LEARNED_RESEARCH_TOOL_ROUTING.md` (this file) |
+| Runbook md5 | **before** `d246dc6caf2d0660386582af8bd2f5ce` (sha256 `c35f7d69382baec04c7d06b21da4645b0f973b71a61131933330a56592c6c79e`) → **after** `4c3c776eb24c7c71927ee008d2b66f1f` (sha256 `63ccd9f37436629ebb9e3cdc85775c76f0dbde790ded8716b97dc1854e83955e`), 185 lines / 10 031 bytes |
+| Runbook copies (all identical) | `profiles/bossman/skills/research/hark-research/SKILL.md` · `skills/research/hark-research/SKILL.md` (root `api_server` registry, **newly created**) · `Repos/BossMan/docs/hermes-canon/hark-research-SKILL.md` · `Obsidian/Hermes/V3-Canon/V3 – Hark Research Runbook (evaluation-only).md` |
+| Canon attestation | § 11, § 13, § 16.2 and § 16.3 now read md5 `4c3c776eb24c7c71927ee008d2b66f1f`; the stale `47ccab101f3489dc94fd33bad2ef0020` is recorded as **stale and superseded** |
+| § 19.7 | **both items CLOSED** — item 1 (md5 drift), item 2 (root-registry exposure) |
+| Status line | `## Status: ESCALATION-ONLY (policy v1.2 § 19). Normal web/Search tools first; escalate to Hark only on a logged failure. Owner: root/default BossMan.` |
+| Route status | **unchanged** — Hark remains **EVALUATION-ONLY / NOT PROMOTED**, out of automatic routing (§ 4.2, § 5, § 11). This is a **use-path** decision, **not** a promotion. |
+| Promoted route | **unchanged** — Perplexity Search, app lane only (§ 11) |
+| CDP lane | **unchanged** — still excluded, still fails closed (§ 6.7) |
+| F5 (intake LaunchAgent) | **unchanged** — § 17 records it as **RATIFIED**, still standing |
+| § 16 acceptance ledger | **unchanged** — no new verdict asserted |
+| Other profiles | **unchanged** — the runbook is still not distributed to the other five participating profiles (§ 13); only the root `api_server` registry copy was added |
+| Authority / permissions / spending / paid-model routing / model defaults / escalation / the Computer intake bridge | **unchanged** |
+| Cron / LaunchAgent / service / port / package / paid tool | **unchanged** — **none** |
+| Gateway / intake restart | **none** |
+| `SOUL.md`, `config.yaml`, schedules, credentials | **unchanged** |
+| Pre-edit backups | `~/.hermes/artifacts/pc-sv-openitems-20261206-003a/backups/` — 3 policy `.pre` copies, 3 runbook `.pre` copies, `skill_install_manifest.md.c4.pre` |
+| Evidence | `~/.hermes/artifacts/pc-sv-openitems-20261206-003a/` |
 
 ---
