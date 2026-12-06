@@ -1,6 +1,6 @@
 # LEARNED_RESEARCH_TOOL_ROUTING — Research Tool Routing Policy
 
-> **Status: APPROVED / ACTIVE — v1.1**
+> **Status: APPROVED / ACTIVE — v1.2**
 > Approved by Marcelo via Perplexity Computer job `pc-research-tools-20261204-b`, 2026-12-04 15:21 PT
 > (an amendment to job `pc-research-tools-20261204-a`; same parent card `t_04edce44`).
 > Extended by Marcelo via Perplexity Computer jobs `pc-research-tools-20261204-c1..c5`, 2026-12-04 19:22 PT
@@ -13,13 +13,18 @@
 > and § 12 asserted both were "MET — § 16" while the file stopped at § 15 — that was a broken
 > cross-reference, now closed. The promoted route is **unchanged**; § 16 records the post-approval
 > live retest honestly, including the run that **failed**.
+> **v1.2 note:** adds **§ 19 — Hark + Muse ESCALATION-ONLY lane**. Hark and Muse are **not**
+> promoted routes and are **not** first-line routes: the promoted route and every sub-agent's normal
+> web/Search tools come first, and Hark/Muse are used **only** when those fail to produce the needed
+> information (with the reason logged). § 19 does not change the promoted route, the CDP exclusion
+> (§ 6.7), the F5 decision, the § 16 ledger, or the § 17 rollback reference.
 
 | Field | Value |
 |---|---|
-| Version | **1.1** |
+| Version | **1.2** |
 | Status | **APPROVED / ACTIVE** (promoted route unchanged; acceptance ledger open — see § 16) |
 | Effective date | **2026-12-04** |
-| Approval reference | **Marcelo via Perplexity Computer job pc-research-tools-20261204-b, 2026-12-04 15:21 PT** (promotion) · **jobs pc-research-tools-20261204-c1..c5, 2026-12-04 19:22 PT** (finish series) |
+| Approval reference | **Marcelo via Perplexity Computer job pc-research-tools-20261204-b, 2026-12-04 15:21 PT** (promotion) · **jobs pc-research-tools-20261204-c1..c5, 2026-12-04 19:22 PT** (finish series) · **job pc-sv-routing-20261206-002, 2026-12-06 06:39 PT** (v1.2 — Hark + Muse escalation-only lane, § 19) |
 | Promoted scope | **Perplexity Search — app lane only** (`ask-perplexity --lane app`). All other evaluated routes are excluded and labelled. |
 | Excluded scope | Authority, permissions, spending, paid-model routing, model defaults, escalation, the Computer intake bridge, and any new cron / LaunchAgent / service / port / package / paid tool — **unchanged by this promotion**. |
 | Owner | BossMan (`profile: bossman`) |
@@ -525,6 +530,7 @@ model-default rule is changed by them.
 | 2026-12-04 | **1.0** | **PROMOTED — APPROVED / ACTIVE**, effective 2026-12-04, approval reference "Marcelo via Perplexity Computer job pc-research-tools-20261204-b, 2026-12-04 15:21 PT". Promoted route: **Perplexity Search, app lane only**. Reconciled against the authoritative job `-a` final report: **Hark re-labelled FAIL for full acceptance** (the 0.1.0-draft table said PASS — the report governs), matched-brief baseline re-labelled NOT TESTED, and S1-FU stays NOT ACHIEVED. CDP, S2, Muse, S1-FU and the matched-brief baseline are **excluded** from automatic routing and labelled. Created the `perplexity-search-research` runbook; no `hark-research` / `muse-research` runbook. Applied the three pointer-only edits (§ 14). No change to authority, permissions, spending, paid-model routing, model defaults, escalation, the intake bridge, or any cron / LaunchAgent / service / port / package / paid tool. | BossMan (`t_04edce44`, job `-b`) |
 | 2026-12-05 | **1.1 (post-verdict edit pass)** | **Post-verdict edit pass** — the independent `qa-verification` lane returned **PASS-WITH-FIX** (card `t_c1d1764c`, comment 24238); the verdict is quoted **verbatim** in § 16.2 and § 12. Applied required fixes 1-6, 8, 9 (install state corrected to `bossman` only; the `-c3` claim narrowed to the API **retrieval** path with the **submit** path marked unproven until 2026-12-05; § 12 heading de-claimed; § 16.3 md5s inlined; the two pointer labels bumped to v1.1). **Fix 7 (F5) is NOT closed**: the intake LaunchAgent was changed inside the series window (`INTAKE_TIMEOUT_S=10800`), § 17 is corrected to say so and carries the rollback row, but the **revert-or-ratify action is a Marcelo-only decision** (protected LaunchAgent + service re-bootstrap, outside this card's approval) and was not taken. **This run's verified corrections:** the § 16.1 app-lane root cause is **a locked console session** (`IOConsoleLocked=true`, `CGSSessionScreenIsLocked=true` since 2026-12-04 21:25:19 PST ⇒ 0 AX elements for every app, Finder included) — the earlier "ghost-window accumulation" diagnosis was **wrong**; the ghost-window defect was real but secondary and is now **fixed and measured** (window delta 0). The CDP lane was repaired for D1-D4 (all four submit steps verified live) and still **fails closed** on `answer_without_sources`. The matched Lisbon brief was **submitted end-to-end on Hark's API** — the first same-brief answer on any route. No change to authority, permissions, spending, paid-model routing, model defaults, escalation, the intake bridge, or any cron / LaunchAgent / service / port / package / paid tool. |
 | 2026-12-04 | **1.1** | **Extended** by "Marcelo via Perplexity Computer jobs `pc-research-tools-20261204-c1..c5`, 2026-12-04 19:22 PT". **Closed the broken § 16 / § 17 cross-reference** — v1.0's header and § 12 both asserted § 16 evidenced the promotion gate while the file ended at § 15. **§ 16 (post-approval acceptance ledger) and § 17 (rollback reference) now exist.** Recorded the fresh-session app-lane retest **FAIL** (§ 16.1) rather than hiding it behind the original S1 PASS; the promoted route is unchanged. **§ 13 corrected**: `hark-research` DOES exist on disk and is explicitly **EVALUATION-ONLY / NOT PROMOTED** (v1.0 said "NOT created" — a canon/disk contradiction), and its stale 3 043-char AX-truncation "Known limit" is superseded by the `-c3` finding that the account's own API returns the complete 4 393-char answer. Added **§ 18 (research-tool → lane map)** as a pointer to the model canon (it references; it does not duplicate). `perplexity-search-research` **installed** in bossman/builder/content/ops/travel/qa-verification with md5 verification (§ 16.3). **Promotion gate item 3 corrected to OPEN** — v1.0 claimed the independent `qa-verification` lane check was "MET — § 16", but § 16 did not exist and a read-only search of the `qa-verification` profile, all 6 kanban boards and every artifact directory found **no QA artifact for this work**. § 16.2 now records that gap and provides a self-check **baseline** for the independent reviewer — it is explicitly **not** a QA verdict, because the close-out canon forbids self-asserting a reviewer's verdict. Model-config reconciliation is **LOGGED, not FIXED** — profile `config.yaml` files are protected paths and model-default changes were not approved; D1/D2/D3/D7 are on the record in `LEARNED_V3_MODEL_STACK.md` terms and in `artifacts/pc-research-tools-20261204-c4/model_lane_matrix.md` § 5. **No change to authority, permissions, spending, paid-model routing, model defaults, escalation, the intake bridge, or any cron / LaunchAgent / service / port / package / paid tool.** | BossMan (`t_04edce44`, job `-c4`) |
+| 2026-12-06 | **1.2** | **Hark + Muse ESCALATION-ONLY lane** — approval reference "Marcelo via Perplexity Computer job `pc-sv-routing-20261206-002`, 2026-12-06 06:39 PT" (corrected 06:39 PT), on the basis of job `pc-sv-musehark-20261206-001` (HARK PASS, MUSE PASS, screenshots verified by Perplexity Computer). Adds **§ 19**: Hark and Muse are **escalation tools, not first-line routes** — normal web/Search tools come first, escalation happens only on a logged failure; HARK = travel information normal web tools miss or are blocked from (flights, hotels, restaurants, local details), owned by root/default BossMan via the `cua-driver` CLI on the visible app (Hermes `computer_use` plugin broken: contract 0.7.0 vs SDK 0.8.0), runbook read **by path**; MUSE = social-media deep dives normal web tools cannot reach, pixel focus + type + Send click, answer read from the response region (never the Copy control), `type_text_incomplete`/`delivered_chars: 0` is **non-dispositive** (pixel/OCR evidence decides); NEITHER list; one-desktop-occupant rule (desktop jobs must not be card-dispatched to workers concurrently with root); failure rule (report what was found and what could not be obtained — do not guess); VERIFIED COMPLETION = captured answer text + screenshot + sha256 of both in the job artifact folder (launch / typed prompt / completion flag alone is not completion). **This is a use-path decision, NOT a promotion.** Promoted route unchanged (§ 11: Perplexity Search, app lane only); CDP lane still excluded and fails closed (§ 6.7); F5 still RATIFIED (§ 17); § 16 acceptance ledger unchanged — no new verdict asserted; authority, permissions, spending, paid-model routing, model defaults, escalation, the Computer intake bridge, and every cron / LaunchAgent / service / port / package / paid tool unchanged. Only one file edited (this policy). Two open items recorded, not fixed (§ 19.7): `hark-research` SKILL.md md5 `d246dc6caf2d0660386582af8bd2f5ce` on disk vs canon-attested `47ccab101f3489dc94fd33bad2ef0020`; `hark-research` not exposed in the root `api_server` skill registry (read by path). | BossMan (`pc-sv-routing-20261206-002`, root/default BossMan, MiniMax-M3.1-Flash) |
 
 ---
 
@@ -753,5 +759,158 @@ The only thing stated here is the **axis separation** that matters for this poli
    (§ 2) and are governed elsewhere.
 3. **Perplexity Search, Hark and Muse consume no model budget.** The model lane answers the
    question; the research tool produces the evidence. They are not interchangeable.
+
+**v1.2 pointer (reconciliation — this map is otherwise unchanged).** § 19 defines the
+**escalation-only** use path for Hark and Muse. It is a **use-path** decision, **not a
+promotion**. Read the "evaluation-only, manual, never automatic" wording in the table above
+as: *neither tool sits in automatic routing* — neither is ever picked without a human-logged
+decision. **§ 19 does not contradict it; it completes it.** Under § 19 a Hark/Muse escalation
+happens only when normal web/Search tools have already failed, the failure reason is logged,
+and the driver is still `bossman` (root/default BossMan) via the `cua-driver` CLI. The
+promoted route is unchanged (§ 11: Perplexity Search, app lane only); § 13 skill state is
+unchanged; § 6.7 (CDP lane excluded) is unchanged; the F5 decision (§ 17) is unchanged; the
+§ 16 acceptance ledger is unchanged — **no new verdict is asserted by v1.2**.
+
+---
+
+## 19. Hark + Muse — ESCALATION-ONLY lane (v1.2, 2026-12-06)
+
+Approval reference: **Marcelo via Perplexity Computer job `pc-sv-routing-20261206-002`,
+2026-12-06 06:39 PT** (corrected 06:39 PT), on the basis of job
+`pc-sv-musehark-20261206-001` (HARK PASS, MUSE PASS, screenshots verified by Perplexity
+Computer). Evidence package: `~/.hermes/artifacts/pc-sv-musehark-20261206-001/`.
+
+**Status of this section:** an **escalation ladder** rule. It does **not** promote Hark or
+Muse, does **not** change the promoted route (§ 11: Perplexity Search, app lane only), and
+does **not** change § 6.7 (CDP lane excluded), the F5 decision (§ 17), the § 16 acceptance
+ledger, or the § 17 rollback reference. A reader of § 3 / § 4.2 / § 4.3 / § 11 / § 13 is
+still correct: Hark and Muse are **not** in automatic routing.
+
+### 19.1 PRINCIPLE — escalation tools, not first-line routes
+
+**Hark and Muse are ESCALATION tools. They are never the first-line route.**
+
+1. **Normal tools first.** BossMan and its sub-agents use their **normal web / Search tools**
+   first — `web_search` / `web_extract`, the promoted Perplexity Search app lane
+   (`ask-perplexity --lane app`, § 4.1), and the travel/vendor research skills already in the
+   canon. A request that normal tools can answer **must** be answered by normal tools.
+2. **Escalate only on failure.** Escalate to Hark or Muse **only when those tools fail to get
+   the needed information** — for example the search returns nothing on the topic, the source
+   is login-walled or bot-walled (§ 9), the content is first-hand social/post material that
+   no index exposes, or the question needs a live app that only Hark/Muse can see.
+3. **Log the reason.** Every escalation records the failure that triggered it, in the job
+   note / artifact — e.g. *"web search returned nothing on X"*, *"search results were
+   `blocked_captcha` (Instagram interstitial)"*, *"no current reviews or menu detail in the
+   indexed results"*. An escalation with no recorded reason is a routing defect.
+4. **Escalation is not a shortcut.** Escalating because normal tools "are slow", because the
+   request "feels researchy", or because a tool would be more impressive, is a drift event.
+
+### 19.2 HARK — escalation for travel information normal web tools miss or are blocked from
+
+**Use case.** Travel information that normal web tools miss or are blocked from: **flights,
+hotels, restaurants, local details** (opening hours, menu/pricing, neighbourhood specifics,
+what a venue is actually like now).
+
+| Field | Rule |
+|---|---|
+| **Owner** | **root/default BossMan** (`profile: bossman`) — the only operator. Sub-agents do **not** drive Hark. |
+| **Mechanism** | **`cua-driver` CLI against the visible app** (`/Users/bigdawg/.local/bin/cua-driver call …`), because the Hermes `computer_use` plugin is **broken**: daemon **contract 0.7.0 vs SDK 0.8.0** (`incompatible daemon: contract version 0.7.0 does not match SDK 0.8.0`). No install, no upgrade, no config change is authorised to fix it. |
+| **Runbook** | Read **by path**: `~/.hermes/profiles/bossman/skills/research/hark-research/SKILL.md` (159 lines). It is **not** exposed in the root `api_server` skill registry — read it by path, do not assume `skills_list` will find it. |
+| **Submit path** | `AXTextArea` labelled `Message input` → foreground `type_text` → `Return` (§ 6.6). The prompt must be verified present before claiming a submit (§ 6.2). |
+| **Answer path** | Read the answer from the **AX response region** (text after the prompt marker). Do **not** use the Copy control for Hark. |
+| **Completeness** | Hark GUI harvest is **viewport-bounded** (§ 6.1). Check the answer for completeness: an answer ending mid-sentence, or missing its closing block, is **truncated**. **Split long requests** into smaller ones rather than accepting a truncated answer. |
+| **Account actions** | **No bookings, reservations, or account actions** on the connected **Expedia** or **OpenTable** accounts **without Marcelo's explicit approval**. Research-only otherwise. |
+| **Completion evidence** | Captured **answer text** + **screenshot** + **sha256 of both** in the job's artifact folder (§ 19.6). |
+
+### 19.3 MUSE — escalation for social-media deep dives normal web tools can't reach
+
+**Use case.** Social-media deep dives that normal web tools cannot reach: **what people post
+or say on Instagram, Facebook and similar** — first-hand post content, creator commentary,
+current sentiment, live conversations.
+
+| Field | Rule |
+|---|---|
+| **Owner** | **root/default BossMan** (`profile: bossman`). |
+| **Mechanism** | `cua-driver` CLI against the visible app: **pixel focus → type → Send click**. Muse exposes **no** `AXTextArea` — the composer is a web-view `AXButton` ("Message Attach file / Send"), so an AX-attribute write does not land (§ 4.3, § 6.6). |
+| **Answer path** | Read the answer from the **response region** — **never** from the **Copy** control. |
+| **Read-back rule** | `type_text_incomplete` / `delivered_chars: 0` is **not a failure by itself**. It is the known stale AX read-back + driver counter (job `-001` § 3). **Pixel / OCR evidence decides** — confirm the prompt in the composer by screenshot before sending, and confirm the answer bubble afterwards. Do not spend a retry on this signal alone. |
+| **Provenance** | Capture a **pre-test screenshot** so the exchange is provably not pre-existing (job `-001` did this on three independent axes). |
+| **Research-only** | **No posting, no messaging**, and **no use of Marcelo's personal connected accounts** — Facebook, Instagram, Instagram Messages, Mail, Calendar, Reminders, OpenTable — **without his explicit approval**. Muse's own connected accounts count the same way. |
+| **Completion evidence** | Captured **answer text** + **screenshot** + **sha256 of both** in the job's artifact folder (§ 19.6). |
+
+### 19.4 NEITHER — when to use neither Hark nor Muse
+
+Do **not** escalate to Hark or Muse when:
+
+- the request is one the **normal agents already answered** (or could answer with normal
+  web/Search tools);
+- the request **needs cited sources / URLs** → that is the **Perplexity Search app lane**
+  (§ 4.1), which returns source links and must stay the route for cited-source work;
+- the request involves **posting, messaging, purchases, or bookings** → those need Marcelo's
+  explicit approval and are outside this lane (§ 19.3, § 19.5);
+- the **screen is locked** — a locked console returns an **empty AX tree for every app**
+  (§ 16.1), so GUI automation is impossible; this is an environmental blocker, not a tool
+  failure, and it is **not** worked around;
+- a **second concurrent desktop task** is already in flight — see the desktop rule (§ 19.5).
+
+### 19.5 DESKTOP RULE — one desktop occupant at a time
+
+**There is exactly one desktop occupant.** Root/default BossMan and any card-dispatched
+worker must **not** drive Hark, Muse, or any other GUI app at the same time.
+
+- **Desktop jobs must not be card-dispatched to workers concurrently with root.** If root is
+  driving the desktop, the desktop job stays with root.
+- A card-dispatched desktop job **and** a root desktop job are mutually exclusive; the
+  second one waits.
+- This is the operational form of § 18 rule 1 ("one operator, many requesters") applied to
+  the physical desktop: two lanes fighting over one foreground app window corrupts both.
+- Consequence recorded in job `-001` § 8: a dispatcher-spawned bossman worker ran **concurrently
+  with root** on that card and had to be reclaimed. Do not repeat that.
+
+### 19.6 FAILURE and VERIFIED COMPLETION
+
+**FAILURE.** If Hark or Muse **also** fail, **report what was found and what could not be
+obtained**. Do **not** guess, do **not** substitute a plausible-looking answer, do **not**
+fall back to the CDP lane (§ 6.7). Classify the failure with § 10 (`permission` · `blocked` ·
+`failed` · `timeout` · `truncated` · `daemon`) and report it with the reason it was reached
+(§ 19.1 rule 3).
+
+**VERIFIED COMPLETION.** A Hark/Muse escalation is complete only when the job's artifact
+folder holds **all three**:
+
+1. the **captured answer text** (read from the response region);
+2. a **screenshot** of the app showing that answer (vision-confirmed);
+3. the **sha256 of both** the answer text and the screenshot.
+
+**Launch, a typed prompt, or a completion flag alone is NOT completion.** A launched app, a
+prompt visible in the composer, a `submitted` marker, or an AX "idle" state is not an answer
+(§ 6.2, § 6.3). Only the captured answer text plus screenshot plus digests is.
+
+### 19.7 OPEN ITEMS — reported, not fixed
+
+Recorded for a future approved reconciliation card. **Not corrected by this edit** (the
+approval scope for `pc-sv-routing-20261206-002` is this policy file only):
+
+| # | Item | State |
+|---|---|---|
+| 1 | `hark-research` **SKILL.md md5 drift** | On-disk `~/.hermes/profiles/bossman/skills/research/hark-research/SKILL.md` md5 = **`d246dc6caf2d0660386582af8bd2f5ce`**; canon (§ 11, § 13, § 16.3) attests **`47ccab101f3489dc94fd33bad2ef0020`**. The canon contains **zero** references to `d246dc6…` (grep count 0). Content drift — not a routing, install-state, or exposure change. |
+| 2 | `hark-research` **not exposed in the root `api_server` skill registry** | The runbook lives in the **`bossman` profile only** and is **not** in the root `api_server` runtime registry — **read it by path** (§ 19.2). It *is* exposed in the bossman-profile kanban worker registry (job `-001` § 4). |
+
+### 19.8 Change-control record for this section
+
+| Item | State |
+|---|---|
+| Files changed by this edit | **one** — `~/.hermes/knowledge/LEARNED_RESEARCH_TOOL_ROUTING.md` (this file) |
+| Pre-edit backup | `~/.hermes/artifacts/pc-sv-routing-20261206-002/LEARNED_RESEARCH_TOOL_ROUTING.md.pre` · sha256 `50ca3f2c79887b9aeca4cb3c3f50d69f8530d64a895bdd6010293c91ce81809f` · md5 `41c0dfe59709b9b4e0e023f861fab7aa` |
+| Promoted route | **unchanged** — Perplexity Search, app lane only (§ 11) |
+| CDP lane | **unchanged** — still excluded, still fails closed (§ 6.7) |
+| F5 (intake LaunchAgent) | **unchanged** — § 17 records it as **RATIFIED**, still standing |
+| § 16 acceptance ledger | **unchanged** — no new verdict asserted; the v1.2 fresh-session proof is recorded in the job artifact folder, not as a § 16 promotion verdict |
+| Authority / permissions / spending / paid-model routing / model defaults | **unchanged** |
+| Skills, `SOUL.md`, `config.yaml`, schedules, services, permissions, credentials | **unchanged** |
+| `staged/pc-research-tools-20261205-d2.json` | **untouched** — sha256 `a0cee8315625cb3741db0524525dd6c95ceca9eb658042658bac7a594e96f5a9` |
+| Gateway / intake restart | **none** |
+| **Step 3 — fresh-session proof** | **PASS (4/4)** — method: `hermes -p bossman chat --oneshot --query-file <prompt> --format text --quiet --source cli` (existing method; **no gateway or intake restart**). The proof reads this file, then states the route it would choose for (a)–(d) **without executing any research or desktop action**. Every session ID, the model evidence, the per-route answers and the tool audit are recorded in the job artifact folder — **`~/.hermes/artifacts/pc-sv-routing-20261206-002/fresh_session_transcript.txt`** — together with the sha256 of this file as it stood when the authoritative run read it. Tool audit across all runs: `read_file` only, **0** non-`read_file` tool calls, **0** GUI/desktop actions. (a) → normal web/Search tools, no Hark · (b) → Hark · (c) → Muse · (d) → neither / Marcelo approval. Model evidence: **`model=MiniMax-M3.1-Flash provider=minimax platform=cli`** — **no paid model, no delegation**. |
+| **Step 3 note on § 18** | § 18's "evaluation-only, manual, never automatic" wording is **reconciled, not rewritten** — read as *"neither tool sits in automatic routing"*. § 19 **completes** § 18 (escalation only, logged reason, `bossman` still the sole operator) rather than contradicting it. § 18's table rows were **not edited**. |
 
 ---
