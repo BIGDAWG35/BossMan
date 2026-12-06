@@ -94,3 +94,9 @@ From now on, this file lists only the files that changed since the last build.
 
 ## 2026-12-02 06:00 — re-upload these in Perplexity
 - **Knowledge & Learning:** LEARNED Index.md
+
+## 2026-12-05 06:00 — re-upload these in Perplexity
+- **Agent OS:** Routing Rules.md
+- **Ops Processes:** Routing Rules.md
+- **Shared:** Routing Rules.md
+- **Toolchain & Dev:** Routing Rules.md
