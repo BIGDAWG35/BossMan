@@ -708,13 +708,22 @@ and is withdrawn. Ground truth, independently re-verified by the `qa-verificatio
 (`job pc-research-tools-20261204-c4 error in 5400.0s`), not 10800 s. The edit would take effect on
 the next launchd reload.
 
-**Open decision (F5) — NOT taken here.** Reverting means mutating a protected LaunchAgent and
-re-bootstrapping a service; ratifying means recording an unapproved change as approved. Both are
-outside this card's approval envelope (which explicitly excludes changes to the Computer intake
-bridge and new/modified LaunchAgents), so **both are Marcelo-only**. The revert path is fully
-specified above: the pre-edit snapshot, the pre-edit md5, and the note that a revert also needs
-`launchctl bootout`/`bootstrap` so the on-disk and running states agree. Until that decision is
-taken, this section records the deployed state as it actually is.
+**F5 — RATIFIED by Marcelo (2026-12-04 20:34 PT via Perplexity Computer; ratified in job
+`pc-research-tools-20261205-d1`, 2026-12-05 08:12 PT).** The `INTAKE_TIMEOUT_S=10800` plist change
+was **requested and approved by Marcelo** on 2026-12-04 20:34 PT via Perplexity Computer, and is
+hereby **ratified**. The change stands; it is not reverted. The pre-edit snapshot remains the
+rollback source: `~/.hermes/artifacts/pc-research-tools-20261204-a/snapshots/ai.hermes.perplexity-intake.plist.20261204-2040.snap`
+(pre-edit md5 `8d0600ae242a69620ddddde8de1ae702`; deployed md5 `8421cfe9e92e6f871317fbd2e74b6a87` —
+both re-verified on disk 2026-12-05). A future revert of this change must restore that snapshot
+**and** run `launchctl bootout` + `bootstrap` so the on-disk and running states agree.
+
+**Effective-runtime note (as of 2026-12-05 08:12 PT):** the deployed plist carries
+`INTAKE_TIMEOUT_S=10800`, but the running daemon (PID 1064, started 2026-11-18 20:44:13) predates
+the plist edit and does **not** carry the variable in its environment, so the effective timeout was
+still the default 5400 s. The one-shot restart in job `pc-research-tools-20261205-d1`
+(`~/.hermes/logs/pc-research-tools-20261205-d1-oneshot.log`) re-bootstraps the LaunchAgent so the
+approved 10800 s value takes effect; the on-disk state was already correct and required no further
+mutation.
 
 ---
 
